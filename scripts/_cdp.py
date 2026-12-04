@@ -642,10 +642,37 @@ class Browser:
         except CDPError:
             return ""
 
-    def navigate(self, url: str, wait_ready: bool = True, timeout: Optional[float] = None) -> None:
-        self.send("Page.navigate", {"url": url}, timeout=timeout)
+    def navigate(
+        self,
+        url: str,
+        wait_ready: bool = True,
+        timeout: Optional[float] = None,
+        check_loaded: bool = True,
+    ) -> None:
+        """导航到 URL。加载失败（连接被拒/DNS 错/浏览器错误页）时抛中文错误。
+
+        这一点很重要：不检查的话，URL 打不开会截到一张「无法访问此网站」，
+        混进说明书里就是假图。
+        """
+        res = self.send("Page.navigate", {"url": url}, timeout=timeout)
+        err_text = res.get("errorText")
+        if err_text:
+            raise CDPError(
+                "打开页面失败：%s（%s）。请检查服务是否已启动、端口是否正确。" % (err_text, url)
+            )
         if wait_ready:
             self.wait_for_ready(timeout=timeout)
+        if check_loaded:
+            proto = ""
+            try:
+                proto = str(self.evaluate("location.protocol") or "")
+            except CDPError:
+                proto = ""
+            if proto == "chrome-error:":
+                raise CDPError(
+                    "页面加载失败：浏览器停在了错误页（%s）。"
+                    "请确认服务在跑、端口没被占用、URL 路径没写错。" % url
+                )
 
     def wait_for_ready(self, timeout: Optional[float] = None) -> None:
         """轮询 readyState，等页面加载完（导航中求值会失败，这里吞掉重试）。"""

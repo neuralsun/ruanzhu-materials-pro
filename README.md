@@ -180,16 +180,33 @@ python scripts/capture_web.py --url http://127.0.0.1:8000/login --out htmlfiles 
 
 纯标准库实现的 CDP 客户端直接驱动无头 Edge / Chrome —— 真实渲染、真实 DOM、真实数据，**不用装 Playwright**。
 
-### steps.json（两个脚本同一套写法）
+![capture_web.py 实拍示例](assets/capture-web-demo.png)
+
+### steps.json：动作词相同，定位方式不同
+
+桌面脚本用**图片坐标**定位（照着截图上的像素写），Web 脚本用 **CSS 选择器**定位：
 
 ```json
+// capture_gui.py —— xy 是 figure_N.png 上的像素位置
 {"steps": [
   {"action": "focus"},
   {"action": "wait", "ms": 500},
-  {"action": "shot", "name": "登录与主界面"},
+  {"action": "shot", "name": "主界面"},
   {"action": "click", "xy": [186, 105]},
   {"action": "type", "text": "RK20261204001"},
   {"action": "wait", "ms": 600},
+  {"action": "shot", "name": "出库登记"}
+]}
+```
+
+```json
+// capture_web.py —— selector 是页面元素的 CSS 选择器
+{"steps": [
+  {"action": "wait_for", "selector": "#list"},
+  {"action": "fill", "selector": "#username", "value": "zhangsan"},
+  {"action": "click", "selector": "button.login"},
+  {"action": "shot", "name": "登录与主界面", "wait_ms": 600},
+  {"action": "eval", "js": "document.querySelector('#tab-out').click()"},
   {"action": "shot", "name": "出库登记"}
 ]}
 ```
