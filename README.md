@@ -143,6 +143,10 @@ flowchart LR
 配色只有一套：根 `#1a5276`、一级 `#d6eaf8`、叶子白底 `#aed6f1` 边、连线 `#7fb3d5`。
 一种强调色就够，因为审查场景是黑白打印——浅蓝在白纸上仍可辨，深色块保住层次。
 
+模板实际渲染效果（`assets/tree-diagram-template.html` → headless 截图）：
+
+![树状图模板效果](assets/tree-diagram-preview.png)
+
 ---
 
 ## 质量门禁
