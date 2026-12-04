@@ -126,6 +126,17 @@ JavaFX / Qt / MFC / WPF / WinForms / Vue / React / HTML，产出「GUI 元素清
 跑不了的界面（历史版本、一闪而过的对话框、未实现的模块）才用 HTML 逐元素还原。
 同一图号只能有一个来源。
 
+截图**优先走脚本自动跑**，不要人肉一张张按：
+
+- 桌面程序（tkinter / Qt / WPF / WinForms / Electron）：
+  `python scripts/capture_gui.py --title "<窗口标题>" --resize 1360x820 --steps steps.json`
+  脚本按步骤点击/输入/截图，输出 `figure_N.png` 并打印图号与名字。
+- Web 程序：`python scripts/capture_web.py --url <URL> --out htmlfiles --steps steps.json`
+  用无头浏览器驱动真实页面，填表、点按钮、逐屏截图。
+
+细则见 `references/capture-automation.md`。只有脚本点不到的控件（自绘画布、需要硬件设备、
+需要人工判断的影像界面）才手工补拍，并记录哪几张是手工的。
+
 **第 5 步 正文**：封面 → 目录 → 7 章 → 附录两张清单。骨架见 `references/manual-template.md`，
 排版细则见 `references/docx-render.md`。
 
@@ -176,6 +187,9 @@ JavaFX / Qt / MFC / WPF / WinForms / Vue / React / HTML，产出「GUI 元素清
 | 手册读完像模板 | 只堆形容词、不写输入输出与校验 | 每模块补「输入 / 校验 / 输出 / 异常」四问 |
 | 截图有桌面、任务栏、真名手机号 | 直接截全屏 | 只截窗口，演示数据不含隐私 |
 | 说明书写了源码里没有的按钮 | 凭想象补界面 | 以 GUI 元素清单为准，删掉未实现功能 |
+| 截图右侧/下方一片纯黑 | 目标程序非 DPI 感知，PrintWindow 渲染尺寸小于物理尺寸 | `capture_gui.py` 已自动裁黑边；仍异常则加 `--resize 1360x820` 固定窗口 |
+| 脚本点击点不中按钮 | 坐标按截图图片算，但屏幕是高 DPI | 脚本内部已按「图片像素→屏幕像素」换算；手写坐标要用图片上的像素值 |
+| 多张截图尺寸不一致 | 中途换窗口大小 | 全程 `--resize 同一尺寸`，一次跑完 |
 
 ---
 
@@ -185,6 +199,7 @@ JavaFX / Qt / MFC / WPF / WinForms / Vue / React / HTML，产出「GUI 元素清
 |---|---|
 | `references/manual-template.md` | 7 章骨架、各章写法、字数扩充优先级、禁止清单 |
 | `references/real-screenshot.md` | 真实截图工作流 + HTML 兜底 + GUI 元素提取表 |
+| `references/capture-automation.md` | 截图自动化：桌面 `capture_gui.py` / Web `capture_web.py`、steps.json、坑 |
 | `references/tree-diagram-spec.md` | 树状图规范（配色、连线、画布、转 PNG） |
 | `references/diagram-spec.md` | 总体架构图 / 核心流程图规范（黑白灰、直角折线） |
 | `references/docx-render.md` | docx 排版细则：封面分页、表格防跨页、页眉页脚、字体 |
@@ -193,5 +208,7 @@ JavaFX / Qt / MFC / WPF / WinForms / Vue / React / HTML，产出「GUI 元素清
 | `assets/tree-diagram-template.html` | 可直接改字的树状图模板 |
 | `assets/architecture-template.html` | 黑白灰总体架构图模板 |
 | `scripts/gen_srcdoc.py` | 源程序 docx 生成器 |
+| `scripts/capture_gui.py` | Windows 桌面真实截图（Win32 + Pillow，零框架依赖） |
+| `scripts/capture_web.py` + `_cdp.py` | Web 真实截图（纯标准库 CDP 驱动无头浏览器） |
 | `scripts/polish_docx.py` | docx 排版手术：表格防跨页、边框统一、页码补齐 |
 | `scripts/check_manual.py` | 说明书门禁：图号/双向引用/表格上限/符号扫描 |

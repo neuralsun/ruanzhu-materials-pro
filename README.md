@@ -149,6 +149,61 @@ flowchart LR
 
 ---
 
+## 真实截图：脚本跑，不靠手按
+
+软著要的是「软件就长这样、这些功能真的能用」的证据。所以这里不做 AI 画图——两个脚本直接驱动**你正在跑的程序**，
+点按钮、填表单、逐屏截图，产出 `figure_N.png`。
+
+### 桌面程序（tkinter / Qt / WPF / WinForms / Electron）
+
+```bash
+# 1. 先找窗口
+python scripts/capture_gui.py --list --filter 库存
+
+# 2. 统一窗口尺寸 + 按流程逐屏截图
+python scripts/capture_gui.py --title "智能仓储管理系统" --resize 1360x820 \
+       --out htmlfiles --steps steps.json
+```
+
+Win32 + Pillow，零框架依赖（不用 pywinauto，不受控件框架限制）。要点：
+
+- 连标题栏一起截 —— 软著要能看到软件名与版本；
+- 目标程序非 DPI 感知时会画出纯黑边，脚本自动裁掉；
+- 点击坐标按「图片像素 → 屏幕像素」自动换算，你照着截图上的位置写坐标就行；
+- 每张图打印 `figure_3.png  入库登记`，可直接拿去写图文对应表。
+
+### Web 程序
+
+```bash
+python scripts/capture_web.py --url http://127.0.0.1:8000/login --out htmlfiles --steps steps.json
+```
+
+纯标准库实现的 CDP 客户端直接驱动无头 Edge / Chrome —— 真实渲染、真实 DOM、真实数据，**不用装 Playwright**。
+
+### steps.json（两个脚本同一套写法）
+
+```json
+{"steps": [
+  {"action": "focus"},
+  {"action": "wait", "ms": 500},
+  {"action": "shot", "name": "登录与主界面"},
+  {"action": "click", "xy": [186, 105]},
+  {"action": "type", "text": "RK20261204001"},
+  {"action": "wait", "ms": 600},
+  {"action": "shot", "name": "出库登记"}
+]}
+```
+
+下面这张就是 `capture_gui.py` 在演示程序上**点完「出库登记」后截的真图**（真实窗口、真实控件、演示数据，
+状态栏已变成「正在执行 出库登记」）：
+
+![capture_gui.py 实拍示例](assets/capture-gui-demo.png)
+
+拍不到的部分——需要硬件设备的、需要人工判断的专业影像界面、自绘画布里的具体内容——手工补拍，
+并在附录 B 里标出哪几张是手工的。这条边界写死在 `references/capture-automation.md`。
+
+---
+
 ## 质量门禁
 
 两个脚本，一条命令，能自动判的全判掉，人只看文风和内容虚实。
@@ -196,6 +251,7 @@ ruanzhu-materials-pro/
 ├── references/
 │   ├── manual-template.md            ← 7 章骨架、表格预算、字数扩充优先级
 │   ├── real-screenshot.md            ← 真实截图工作流 + HTML 兜底 + GUI 清单
+│   ├── capture-automation.md         ← 截图自动化：桌面/Web 脚本、steps.json、边界
 │   ├── tree-diagram-spec.md          ← 树状图规范（四张必画、配色、连线）
 │   ├── diagram-spec.md               ← 架构图/流程图（黑白灰、直角折线）
 │   ├── docx-render.md                ← docx 排版：封面分页、防跨页、字体字号
@@ -203,9 +259,13 @@ ruanzhu-materials-pro/
 │   └── checklist.md                  ← A-F 六组交付校验
 ├── assets/
 │   ├── tree-diagram-template.html    ← 树状图模板（改字即用）
-│   └── architecture-template.html    ← 黑白灰架构图模板
+│   ├── architecture-template.html    ← 黑白灰架构图模板
+│   ├── tree-diagram-preview.png      ← 树状图渲染效果
+│   └── capture-gui-demo.png          ← 桌面截图脚本实拍示例
 ├── scripts/
 │   ├── check_manual.py               ← 说明书门禁（14 项）
+│   ├── capture_gui.py                ← Windows 桌面真实截图（Win32 + Pillow）
+│   ├── capture_web.py + _cdp.py      ← Web 真实截图（纯标准库 CDP）
 │   ├── polish_docx.py                ← docx 排版手术 + 体检
 │   └── gen_srcdoc.py                 ← 源程序 docx 生成（50 行/页）
 ├── LICENSE
@@ -250,6 +310,8 @@ pip install python-docx      # gen_srcdoc.py / polish_docx.py
 
 | 脚本 | 用法 | 说明 |
 |---|---|---|
+| `capture_gui.py` | `python capture_gui.py --title "窗口标题" --resize 1360x820 --steps steps.json` | 桌面程序真实截图；`--list` 先找窗口；自动裁黑边、坐标自动换算 |
+| `capture_web.py` | `python capture_web.py --url <URL> --out htmlfiles --steps steps.json` | Web 真实截图；无头 Edge/Chrome + 纯标准库 CDP |
 | `gen_srcdoc.py` | `python gen_srcdoc.py <任务目录> [--all]` | 每页 50 行硬分页、全局连续行号、tokenize 剥注释、>60 页截前 30+后 30 |
 | `polish_docx.py` | `python polish_docx.py 说明书.docx [--check]` | 表格防跨页、边框统一、页码域、图片同页；`--check` 只体检 |
 | `check_manual.py` | `python check_manual.py 说明书.md --htmlfiles htmlfiles` | 字数、图号、双向引用、表格预算、标记、LaTeX/符号扫描 |

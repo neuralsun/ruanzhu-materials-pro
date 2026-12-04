@@ -12,6 +12,21 @@
 
 同一图号只能有一个来源。真实截图的窗口标题栏文字必须与源码一致。
 
+## 零、先自动化，再手工
+
+人肉点一遍、按一次截图键，16 张图要重复 16 次，还会漏拍、尺寸不齐。**默认走脚本**：
+
+| 目标 | 命令 |
+|---|---|
+| 桌面程序 | `python scripts/capture_gui.py --title "<窗口标题>" --resize 1360x820 --steps steps.json` |
+| Web 程序 | `python scripts/capture_web.py --url <URL> --out htmlfiles --steps steps.json` |
+
+脚本按 `steps.json` 的点击/输入/等待/截图序列跑完整条业务流，输出 `figure_N.png` 并打印
+`figure_N.png  <界面名>`，直接拿去写图文对应表。细节与限制见 `references/capture-automation.md`。
+
+只有脚本够不到的场景才手工补：需要硬件设备的界面、需要人工判断的专业影像、自绘画布里的内容、
+一闪而过且无法用脚本稳定复现的提示框。手工补的图要在附录 B 里标出来。
+
 ## 一、真实截图工作流
 
 ### 1. 统一环境
