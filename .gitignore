@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# docx 备份与临时文件
+*.bak_docx
+*.bak
+~$*
+
+# 产物目录（说明书与截图不入库）
+output/
+htmlfiles/*.png
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  树状图模板（图文对应表 / 功能模块结构 / 算法框架 / 问题分类）
+  用法：
+    1. 把 root / node / leaf 里的文字换成你自己的；
+    2. 分支数不超过 6 个，叶子每枝 2-6 个；
+    3. 出图：
+       chrome --headless --screenshot=figure_1.png --window-size=1400,900 --hide-scrollbars tree-diagram-template.html
+    4. PNG 存进 htmlfiles\figure_1.png，正文写 ![](htmlfiles/figure_1.png) + **图 1** 图文对应表总览
+  配色：根 #1a5276 / 一级 #d6eaf8 / 叶子白底 #aed6f1 边 / 连线 #7fb3d5
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>树状图模板</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#fff; font-family:"Microsoft YaHei","SimHei",sans-serif; display:flex;
+         justify-content:center; padding:20px; }
+
+  .canvas { width:1360px; height:860px; background:#fff; padding:28px;
+            display:flex; align-items:center; justify-content:flex-start; gap:0; }
+
+  /* ---- 根节点 ---- */
+  .root-wrap { position:relative; flex:0 0 auto; }
+  .root-wrap::after { content:""; position:absolute; right:-40px; top:50%;
+                      width:40px; height:1.5px; background:#7fb3d5; }
+  .root { width:206px; background:#1a5276; color:#fff; font-size:15px; font-weight:600;
+          line-height:1.5; padding:16px 14px; border-radius:8px; text-align:center; }
+  .root .ver { display:block; font-size:13px; font-weight:400; opacity:.9; margin-top:4px; }
+
+  /* ---- 分支区 ---- */
+  .branches { position:relative; margin-left:40px; padding-left:26px;
+              border-left:1.5px solid #7fb3d5; display:flex; flex-direction:column;
+              gap:14px; }
+
+  .branch { position:relative; display:flex; align-items:flex-start; gap:18px; }
+  .branch::before { content:""; position:absolute; left:-26px; top:20px;
+                    width:26px; height:1.5px; background:#7fb3d5; }
+
+  .node { flex:0 0 150px; background:#d6eaf8; color:#1a3d52; font-size:14px;
+          font-weight:600; padding:9px 10px; border-left:3px solid #1a5276;
+          border-radius:0 4px 4px 0; line-height:1.4; }
+
+  /* ---- 叶子 ---- */
+  .leaves { list-style:none; display:flex; flex-direction:column; gap:6px;
+            padding-left:16px; border-left:1.5px solid #cfe4f2; }
+  .leaves li { position:relative; background:#fff; border:1px solid #aed6f1;
+               border-radius:4px; padding:6px 12px; font-size:12.5px; color:#333;
+               line-height:1.35; white-space:nowrap; }
+  .leaves li::before { content:""; position:absolute; left:-16px; top:50%;
+                       width:16px; height:1.5px; background:#cfe4f2; }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <div class="root-wrap">
+    <div class="root">智能仓储管理系统<span class="ver">V1.0</span></div>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch">
+      <div class="node">1 引言</div>
+      <ul class="leaves">
+        <li>图 1 图文对应表总览</li>
+      </ul>
+    </div>
+
+    <div class="branch">
+      <div class="node">2 软件概述</div>
+      <ul class="leaves">
+        <li>图 2 系统总体架构图</li>
+        <li>图 3 功能模块结构</li>
+      </ul>
+    </div>
+
+    <div class="branch">
+      <div class="node">3 运行环境与安装</div>
+      <ul class="leaves">
+        <li>图 4 环境检查与启动</li>
+      </ul>
+    </div>
+
+    <div class="branch">
+      <div class="node">4 软件使用说明</div>
+      <ul class="leaves">
+        <li>图 5 登录与主界面</li>
+        <li>图 6 入库登记</li>
+        <li>图 7 出库登记</li>
+        <li>图 8 库存盘点</li>
+        <li>图 9 统计报表</li>
+      </ul>
+    </div>
+
+    <div class="branch">
+      <div class="node">5 功能模块详解</div>
+      <ul class="leaves">
+        <li>图 10 库存预警处理流程</li>
+      </ul>
+    </div>
+
+    <div class="branch">
+      <div class="node">6 故障排除 / 附录</div>
+      <ul class="leaves">
+        <li>图 11 常见异常提示</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  总体架构图模板（黑白灰，版权中心打印友好）
+  用法：把层带与模块框文字换成源码里真实存在的模块名，出图：
+    chrome --headless --screenshot=figure_2.png --window-size=1200,1000 --hide-scrollbars architecture-template.html
+  规范见 references/diagram-spec.md：纯白底、黑框、浅灰分带、直角折线、单向下箭头。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>系统总体架构图模板</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#fff; font-family:"Microsoft YaHei","SimHei",sans-serif;
+         display:flex; justify-content:center; padding:24px; }
+  .canvas { width:1120px; background:#fff; padding:24px; }
+
+  .band { border:1.5px solid #000; background:#F7F7F7; padding:12px 14px 14px; }
+  .band-title { font-size:13px; font-weight:700; color:#000; margin-bottom:10px;
+                letter-spacing:.5px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .box { flex:1 1 0; min-width:150px; border:1px solid #000; background:#fff;
+         padding:10px 8px; font-size:13px; color:#000; text-align:center; line-height:1.4; }
+  .box .sub { display:block; font-size:11.5px; color:#444; margin-top:3px; }
+
+  .arrow { text-align:center; font-size:17px; color:#000; line-height:1; padding:8px 0; }
+  .note { margin-top:14px; font-size:11.5px; color:#444; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <div class="band">
+    <div class="band-title">用户入口层</div>
+    <div class="row">
+      <div class="box">桌面客户端<span class="sub">Tkinter 主窗口</span></div>
+      <div class="box">命令行工具<span class="sub">batch_cli.py</span></div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="band">
+    <div class="band-title">界面层</div>
+    <div class="row">
+      <div class="box">主界面与导航<span class="sub">main_window.py</span></div>
+      <div class="box">业务表单<span class="sub">forms/</span></div>
+      <div class="box">报表视图<span class="sub">reports/</span></div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="band">
+    <div class="band-title">业务服务层</div>
+    <div class="row">
+      <div class="box">入库/出库服务<span class="sub">services/stock.py</span></div>
+      <div class="box">库存盘点<span class="sub">services/count.py</span></div>
+      <div class="box">预警规则<span class="sub">services/alert.py</span></div>
+      <div class="box">权限校验<span class="sub">services/auth.py</span></div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="band">
+    <div class="band-title">数据/存储层</div>
+    <div class="row">
+      <div class="box">SQLite 数据库<span class="sub">data/warehouse.db</span></div>
+      <div class="box">配置与日志<span class="sub">config.json / logs/</span></div>
+      <div class="box">导入导出<span class="sub">utils/excel.py</span></div>
+    </div>
+  </div>
+
+  <div class="note">
+    说明：每框内的模块名与右侧文件名须与源码一致；箭头表示调用与数据流方向，双向调用画两条。
+  </div>
+
+</div>
+</body>
+</html>
